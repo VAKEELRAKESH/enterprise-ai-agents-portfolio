@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "google-dev-knowledge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@google/mcp-dev-knowledge-server"
+      ],
+      "env": {}
+    },
+    "ipo-db-server": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "retail-ipo-analyst-skill/scripts/mcp_server.py"
+      ]
+    }
+  }
+}

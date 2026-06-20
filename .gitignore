@@ -1,0 +1,95 @@
+# ============================================================
+# Enterprise AI Agents Portfolio — .gitignore
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+*.manifest
+*.spec
+.installed.cfg
+MANIFEST
+
+# ---------- Virtual Environments ----------
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ---------- Environment Variables / Secrets (CRITICAL) ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Google Agents CLI ----------
+.google-agents-cli/
+
+# ---------- ADK ----------
+.adk/
+
+# ---------- Dependency Locks (regenerated per-platform) ----------
+uv.lock
+
+# ---------- Testing & Coverage ----------
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+nosetests.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# ---------- Type Checkers ----------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ty/
+.pyre/
+
+# ---------- Linters ----------
+.ruff_cache/
+
+# ---------- IDE / Editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+.history/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Terraform ----------
+.terraform*
+.Terraform*
+*.tfvars
+
+# ---------- Node (for MCP npx tooling) ----------
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ---------- Eval Artifacts (generated, not source) ----------
+eval_results.json
+.persist_vector_store
+.saved_chats
+.agents-cli-scripts/
+
+# ---------- Misc ----------
+tmp*
+*.log

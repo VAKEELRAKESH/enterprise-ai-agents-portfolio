@@ -1,0 +1,4 @@
+{"user_input": "I bought a coffee and a bagel for $12 on my business trip.", "expected_route": "approved"}
+{"user_input": "Flight to New York was $450.", "expected_route": "triage_required"}
+{"user_input": "Bought a new mechanical keyboard for $120", "expected_route": "triage_required"}
+{"user_input": "Taxi ride to the hotel cost $45", "expected_route": "approved"}
