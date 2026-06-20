@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/cover_image.png" alt="Enterprise Zero-Trust Agent Suite" width="800"/>
+
 # 🏗️ Enterprise AI Agents — Zero-Trust Architecture Portfolio
 
 **Production-grade AI agents built on Google's Agent Development Kit (ADK 2.0)**
@@ -11,6 +13,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-yellow.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 </div>
+
 
 ---
 
@@ -27,6 +30,13 @@ This repository is a **portfolio of enterprise-grade AI agents** that demonstrat
 ---
 
 ## 🏛️ Architecture Overview
+
+<p align="center">
+  <img src="docs/images/architecture_diagram.png" alt="System Architecture" width="800"/>
+</p>
+
+<details>
+<summary>📋 Text-based architecture diagram (click to expand)</summary>
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -59,6 +69,9 @@ This repository is a **portfolio of enterprise-grade AI agents** that demonstrat
 │  └─────────────────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+</details>
+
 
 ---
 

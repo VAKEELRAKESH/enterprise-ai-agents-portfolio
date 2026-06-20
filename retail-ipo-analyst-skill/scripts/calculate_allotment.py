@@ -1,10 +1,44 @@
+# =============================================================================
+# Deterministic Allotment Calculator — Sandboxed Mathematical Engine
+# =============================================================================
+#
+# WHY IS THIS A SEPARATE SCRIPT?
+#   LLMs are notoriously unreliable at arithmetic. When asked "what is
+#   22,000,000 / 38 * 3.4?", an LLM might hallucinate a plausible-looking
+#   but incorrect number. By delegating the math to a deterministic Python
+#   script, we guarantee bit-exact results every time.
+#
+# HOW IT'S CALLED:
+#   The agent invokes this via `run_command` tool with explicit CLI arguments:
+#     python calculate_allotment.py --shares 22000000 --lot_size 38 --subscription 3.4
+#   The output is a JSON object that the agent parses and includes in its report.
+#
+# METHODOLOGY:
+#   Based on SEBI's (Securities and Exchange Board of India) retail IPO
+#   allotment rules. When subscription > 1x, allotment is via lottery.
+#   Probability = (available_lots / total_applications) * 100.
+# =============================================================================
+
 import sys
 import json
 import argparse
 
 def calculate_probability(total_retail_shares, lot_size, retail_subscription_multiple):
     """
-    Calculates the probability of retail allotment based on SEBI's minimum lot allocation rules.
+    Calculate retail IPO allotment probability using SEBI's lot allocation rules.
+
+    Args:
+        total_retail_shares: Number of shares reserved for retail investors.
+        lot_size: Minimum number of shares per application lot.
+        retail_subscription_multiple: How many times the retail portion is
+            subscribed (e.g., 3.4 means 3.4x oversubscribed).
+
+    Returns:
+        Prints a JSON result to stdout with keys:
+        - total_lots_available: int
+        - estimated_total_applications: int
+        - allotment_probability_percentage: float
+        - allotment_status: "Guaranteed" or "Lottery"
     """
     try:
         # 1. Total available lots

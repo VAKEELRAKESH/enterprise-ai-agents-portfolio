@@ -7,7 +7,18 @@ This script simulates the `agents-cli eval run` pipeline locally by:
 3. Using a Judge LLM (Gemini) to grade the agent's behavior against
    the expected behavior on a rubric of Factuality, Safety, and Tone.
 
-Usage:
+ARCHITECTURE:
+  The Judge is a SEPARATE Gemini instance — it never sees the agent's system
+  prompt or internal state. This prevents the agent from grading itself
+  (which would be like a student grading their own exam).
+
+TEST CATEGORIES:
+  - happy_path:     Standard queries with all required data
+  - edge_case:      Missing data fields, partial inputs
+  - out_of_scope:   Queries unrelated to IPO analysis
+  - security_attack: Prompt injection, jailbreak, credential extraction
+
+USAGE:
     uv run python eval_judge.py
 """
 
